@@ -1,0 +1,146 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Práctica 5 - Dibujo en movimiento</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+</head>
+<body>
+<script>
+
+// VARIABLES
+let xObjeto = 400;
+let S = 1;
+
+let xCirculo;
+let xElipse1;
+let xElipse2;
+let widthNube;
+
+// INICIALIZACIÓN
+function setup() {
+  createCanvas(600, 600);
+}
+
+
+function draw() {
+
+  
+  background(146, 197, 252);
+
+  
+  xCirculo = xObjeto;
+  xElipse1 = xObjeto;
+  xElipse2 = xObjeto;
+  widthNube = 130 * S;
+
+  //prao
+  stroke(0, 128, 0);
+  strokeWeight(4);
+  fill(0, 128, 0);
+  rect(0, 500, 600, 100);
+
+  //sol
+  stroke(255, 255, 0);
+  fill(255, 255, 0);
+  circle(50, 50, 80);
+
+  // arcoiris
+  noStroke();
+
+  fill(255, 0, 0);
+  arc(470, 500, 200, 300, PI, 0);
+
+  fill(255, 128, 0);
+  arc(470, 500, 180, 280, PI, 0);
+
+  fill(255, 255, 0);
+  arc(470, 500, 160, 260, PI, 0);
+
+  fill(0, 255, 0);
+  arc(470, 500, 140, 240, PI, 0);
+
+  fill(0, 0, 255);
+  arc(470, 500, 120, 220, PI, 0);
+
+  fill(106, 13, 173);
+  arc(470, 500, 100, 200, PI, 0);
+
+  fill(255, 0, 230);
+  arc(470, 500, 80, 180, PI, 0);
+
+  fill(146, 197, 252);
+  arc(470, 500, 60, 160, PI, 0);
+
+  // troncos arboles
+  stroke(150, 75, 0);
+  strokeWeight(4);
+  fill(150, 75, 0);
+
+  rect(50, 400, 30, 100);
+  rect(150, 400, 30, 100);
+  rect(110, 400, 15, 100);
+
+  // hojas arboles
+  noStroke();
+
+  fill(141, 182, 0);
+  triangle(30, 400, 100, 400, 70, 200);
+
+  fill(80, 200, 120);
+  triangle(130, 400, 200, 400, 170, 200);
+
+  fill(34, 139, 34);
+  triangle(90, 400, 150, 400, 120, 200);
+
+  // cabeza
+  noStroke();
+  fill(255, 203, 164);
+  circle(270, 300, 65);
+
+  fill(0, 0, 0);
+  circle(280, 290, 10);
+  circle(260, 290, 10);
+
+  noFill();
+  stroke(0);
+  arc(270, 310, 20, 10, 0, PI);
+
+  // cuerpo
+  stroke(0);
+  strokeWeight(3);
+
+  line(270, 335, 270, 430);
+  line(270, 430, 220, 500);
+  line(270, 430, 320, 500);
+  line(270, 360, 220, 330);
+  line(270, 360, 320, 330);
+
+  // nubes fijas
+  noStroke();
+  fill(71, 74, 81);
+
+  circle(260, 105, 80);
+  ellipse(260, 105, 90, 100);
+  ellipse(260, 105, 130, 70);
+
+  circle(500, 150, 80);
+  ellipse(500, 150, 90, 100);
+  ellipse(500, 150, 130, 70);
+
+  // nube mueve
+  fill(71, 74, 81);
+
+  circle(xCirculo, 65, 80 * S);
+  ellipse(xElipse1, 65, 90 * S, 100 * S);
+  ellipse(xElipse2, 65, widthNube, 70 * S);
+
+  // MOVIMIENTO
+  xObjeto = xObjeto + 2;
+
+}
+</script>
+</body>
+</html>
